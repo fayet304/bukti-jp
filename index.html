@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaman Event</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    /* Wrapper utama: kiri konten, kanan menu vertikal */
+    .page-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Area konten kiri */
+    .main-content {
+      flex: 1;
+      background: #134674;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: none;
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+
+    .event-title {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .event-meta {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .event-card {
+      background: #2a090c;
+      border: 2px solid #9a6b2f;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .event-banner {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .event-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #f8fafc;
+    }
+
+    /* Menu vertikal di sisi kanan */
+    .side-menu {
+      width: 48%;
+      max-width: 340px;
+      background: #0f4c81;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .side-menu a {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 15px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .side-menu a:hover {
+      background: #1967ab;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-layout">
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+      <div class="top-bar">
+        <div class="brand-title">NAMA EVENT / BRAND</div>
+        <input type="text" class="search-box" placeholder="Cari info event..." />
+      </div>
+
+      <h1 class="event-title">JUDUL EVENT UTAMA</h1>
+      <div class="event-meta">By Admin • Periode Event</div>
+
+      <section class="event-card">
+        <img src="banner-event.jpg" alt="Banner Event" class="event-banner" />
+        <p class="event-desc">
+          Tulis ringkasan informasi event, syarat utama, atau highlight promo di sini.
+        </p>
+      </section>
+    </main>
+
+    <!-- MENU VERTIKAL KANAN -->
+    <nav class="side-menu" aria-label="Menu Navigasi">
+      <a href="#menu-1">MENU 1</a>
+      <a href="#menu-2">MENU 2</a>
+      <a href="#menu-3">MENU 3</a>
+      <a href="#menu-4">MENU 4</a>
+      <a href="#menu-5">MENU 5</a>
+      <a href="#menu-6">MENU 6</a>
+      <a href="#menu-7">MENU 7</a>
+      <a href="#menu-8">MENU 8</a>
+      <a href="#menu-9">MENU 9</a>
+      <a href="#menu-10">MENU 10</a>
+    </nav>
+  </div>
+</body>
+</html>
