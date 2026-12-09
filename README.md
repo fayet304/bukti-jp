@@ -1,1 +1,0 @@
-# bukti-jp
