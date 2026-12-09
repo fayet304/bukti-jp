@@ -1,380 +1,80 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Halaman Promosi & Event</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+		<title></title>
+		<link rel="stylesheet" href="https://png-res.png999.com/rtpBlog/css/new.css" />
+		<link rel="stylesheet" href="css/iconfont.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
+	</head>
+	<body>
+		<script src="https://png-res.png999.com/rtpBlog/js/jsq.js"></script>
+		<script src="https://png-res.png999.com/rtpBlog/js/new.js"></script>
+		<img class="bj" src="" />
+		<div class="top">
+			<img src="" alt="" />
+			<div class="top-ss">
+				<input type="search" class="sea" onchange="ss()">
+				<span onclick="ss()" class="iconfont icon-sousuo"></span>
+			</div>
+			<div style="flex: 1;">
+				<i class="iconfont icon-caidan"></i>
+			</div>
+		</div>
+		<div class="guangdai"></div>
+		<div class="box">
+			<div id="kuai">
+			</div>
+			<div class="set-info">
+				<p class="hr" style="margin: 0;"></p>
+				<div class="huihua" id="bianji">
+					<h2>Leave a Reply</h2>
+					<span>Your email address will not be published. Required fields are marked *</span>
+					<p>Comment *</p>
+					<textarea class="inputtnn" cols="45" rows="8" maxlength="65525" style="width: 100%;"></textarea>
+					<div>
+						<p>Name *</p>
+						<p>Email *</p>
+					</div>
+					<div>
+						<input type="text" class="inputtnn" />
+						<input type="text" class="inputtnn" />
+					</div>
+					<p>Website</p>
+					<input type="text" class="inputtnn" />
+					<section>
+						<input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox"
+							value="yes">
+						<p>Save my name, email, and website in this browser for the next time I comment.</p>
+					</section>
+					<p class="botton" onclick="tijiao()">Post Comment</p>
+				</div>
+			</div>
+		</div>
+		<div id="bottom" class="bottom">
+			<div class="box">
+				<p>JUTAWANBET adalah online gaming yang terkenal aman dan terpercaya di indonesia, serta pelayanan terbaik.
+				</p>
+				<div style="width:100%;"></div>
+				<div class="bottom-bottom">
+					<p>© 2025 JUTAWANBET – Online gaming trusted Powered by WordPress</p>
+					<a href="#" class="pcn">To the top ↑</a>
+					<a href=".top" class="pcy">UP ↑</a>
+				</div>
+			</div>
+		</div>
+		<div class="mask">
 
-    body {
-      background: #0b192c;
-      color: #ffffff;
-      overflow-x: hidden;
-    }
+		</div>
+		<div class="tab transition-all tab1" style="z-index: 9;">
+			<p>HOME</p>
+		</div>
+		<div class="tab transition-all tab2" style="z-index: 10;">
+			<p class="fanhui"><i></i></p>
+			<div class="tabbox">
 
-    /* Header / Topbar dengan tombol menu di pojok kanan atas */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: #0c3559;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .brand-logo {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .menu-toggle-btn {
-      background: #1967ab;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .menu-toggle-btn:hover {
-      background: #237bc7;
-    }
-
-    /* Overlay gelap saat menu terbuka */
-    .menu-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 40;
-      display: none;
-    }
-
-    .menu-backdrop.active {
-      display: block;
-    }
-
-    /* Panel menu vertikal di kanan (tersembunyi secara default) */
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 72%;
-      max-width: 320px;
-      height: 100vh;
-      background: #0f4c81;
-      z-index: 50;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      box-shadow: -6px 0 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .side-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      background: #09355c;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .close-drawer-btn {
-      background: transparent;
-      color: #ffffff;
-      border: none;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-
-    .side-drawer a {
-      text-decoration: none;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-      padding: 14px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .side-drawer a:hover {
-      background: #1967ab;
-    }
-
-    /* Konten utama promosi */
-    .promo-container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: none;
-      background: #cbd5e1;
-      color: #0f172a;
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #134674, #0c2b4a);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #f59e0b;
-      color: #111827;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .hero-title {
-      font-size: 26px;
-      line-height: 1.2;
-      font-weight: 800;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .hero-sub {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #e2e8f0;
-      margin-bottom: 16px;
-    }
-
-    .cta-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: #f59e0b;
-      color: #111827;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 11px 16px;
-      border-radius: 8px;
-      text-transform: uppercase;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 11px 16px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .promo-card {
-      background: #2a090c;
-      border: 2px solid #9a6b2f;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .promo-card img {
-      width: 100%;
-      border-radius: 8px;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .promo-card h2 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .promo-card p {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #f1f5f9;
-    }
-
-    .info-box {
-      background: #102a43;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-      border-left: 4px solid #38bdf8;
-    }
-
-    .info-box h3 {
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-
-    .info-box p {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #cbd5e1;
-    }
-  </style>
-</head>
-<body>
-  <!-- TOPBAR DENGAN TOMBOL MENU DI POJOK KANAN ATAS -->
-  <header class="topbar">
-    <div class="brand-logo">BRAND PROMO</div>
-    <button
-      type="button"
-      class="menu-toggle-btn"
-      id="openMenuBtn"
-      aria-expanded="false"
-      aria-controls="sideDrawer"
-    >
-      ☰ MENU
-    </button>
-  </header>
-
-  <!-- BACKDROP -->
-  <div class="menu-backdrop" id="menuBackdrop"></div>
-
-  <!-- PANEL MENU SAMPING KANAN -->
-  <nav class="side-drawer" id="sideDrawer" aria-label="Menu Promosi">
-    <div class="drawer-header">
-      <span>NAVIGASI</span>
-      <button type="button" class="close-drawer-btn" id="closeMenuBtn" aria-label="Tutup Menu">
-        ✕
-      </button>
-    </div>
-    <a href="#promo-utama">PROMO UTAMA</a>
-    <a href="#event-spesial">EVENT SPESIAL</a>
-    <a href="#cara-ikut">CARA IKUT</a>
-    <a href="#hadiah">DAFTAR HADIAH</a>
-    <a href="#jadwal">JADWAL & PERIODE</a>
-    <a href="#syarat">SYARAT & KETENTUAN</a>
-    <a href="#faq">FAQ / BANTUAN</a>
-  </nav>
-
-  <!-- KONTEN UTAMA HALAMAN PROMOSI -->
-  <main class="promo-container">
-    <input
-      type="text"
-      class="search-box"
-      id="searchInput"
-      placeholder="Cari promo, event, atau info..."
-    />
-
-    <section class="hero-banner" id="promo-utama">
-      <span class="badge">Promo Berlangsung</span>
-      <h1 class="hero-title">EVENT PROMO SPESIAL BULAN INI</h1>
-      <p class="hero-sub">
-        Nikmati penawaran menarik, bonus khusus, dan informasi lengkap event resmi selama periode berjalan.
-      </p>
-      <div class="cta-group">
-        <a href="#event-spesial" class="btn-primary">Lihat Detail Promo</a>
-        <a href="#cara-ikut" class="btn-secondary">Cara Mengikuti</a>
-      </div>
-    </section>
-
-    <section class="promo-card" id="event-spesial">
-      <img src="banner-promosi.jpg" alt="Banner Promosi" />
-      <h2>Highlight Event & Penawaran</h2>
-      <p>
-        Ganti gambar dan deskripsi ini dengan banner promo utama kamu. Pastikan informasi periode,
-        ketentuan utama, dan alur klaim tertulis jelas agar mudah dipahami pengunjung.
-      </p>
-    </section>
-
-    <section class="info-box" id="cara-ikut">
-      <h3>Cara Mengikuti</h3>
-      <p>1. Baca ketentuan promo pada bagian detail.<br />2. Lakukan langkah sesuai panduan event.<br />3. Konfirmasi atau pantau pengumuman resmi.</p>
-    </section>
-
-    <section class="info-box" id="hadiah">
-      <h3>Daftar Hadiah / Benefit</h3>
-      <p>Cantumkan rincian benefit, voucher, atau hadiah yang ditawarkan pada event ini.</p>
-    </section>
-
-    <section class="info-box" id="jadwal">
-      <h3>Jadwal & Periode</h3>
-      <p>Periode mulai s/d selesai, jam operasional, atau jadwal pengumuman hasil.</p>
-    </section>
-
-    <section class="info-box" id="syarat">
-      <h3>Syarat & Ketentuan</h3>
-      <p>Tuliskan aturan utama, batas kuota, atau ketentuan validitas promo secara singkat dan jelas.</p>
-    </section>
-
-    <section class="info-box" id="faq">
-      <h3>FAQ / Bantuan</h3>
-      <p>Jawab pertanyaan yang paling sering ditanyakan pengunjung sebelum mengikuti event.</p>
-    </section>
-  </main>
-
-  <script>
-    const openMenuBtn = document.getElementById("openMenuBtn");
-    const closeMenuBtn = document.getElementById("closeMenuBtn");
-    const sideDrawer = document.getElementById("sideDrawer");
-    const menuBackdrop = document.getElementById("menuBackdrop");
-    const drawerLinks = sideDrawer.querySelectorAll("a");
-
-    function openMenu() {
-      sideDrawer.classList.add("open");
-      menuBackdrop.classList.add("active");
-      openMenuBtn.setAttribute("aria-expanded", "true");
-    }
-
-    function closeMenu() {
-      sideDrawer.classList.remove("open");
-      menuBackdrop.classList.remove("active");
-      openMenuBtn.setAttribute("aria-expanded", "false");
-    }
-
-    openMenuBtn.addEventListener("click", openMenu);
-    closeMenuBtn.addEventListener("click", closeMenu);
-    menuBackdrop.addEventListener("click", closeMenu);
-
-    // Otomatis menutup menu setelah salah satu item ditekan
-    drawerLinks.forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
-    // Tutup menu dengan tombol Escape di keyboard
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
-    });
-  </script>
-</body>
+			</div>
+		</div>
+	</body>
 </html>
